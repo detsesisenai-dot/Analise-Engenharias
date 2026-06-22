@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Ponto de Inflexão: Educação & IA em 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --apple-bg: #f5f5f7;
+            --apple-surface: #ffffff;
+            --apple-text-main: #1d1d1f;
+            --apple-text-muted: #86868b;
+            --apple-blue: #0066cc;
+            --apple-indigo: #5e5ce6;
+            --apple-red: #ff3b30;
+            --apple-green: #34c759;
+            --apple-orange: #ff9500;
+            --apple-border: #e5e5ea;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--apple-bg);
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            body { padding: 40px; gap: 80px; }
+        }
+
+        /* Container Principal */
+        .slide-container {
+            background-color: var(--apple-surface);
+            border-radius: 32px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px 24px;
+        }
+
+        @media (min-width: 1024px) {
+            .slide-container { padding: 80px; }
+        }
+
+        /* Tipografia */
+        h1, h2, h3, h4 { color: var(--apple-text-main); font-weight: 700; letter-spacing: -0.03em; }
+        h1 { font-size: 48px; line-height: 1.1; margin-bottom: 20px; }
+        @media (min-width: 768px) { h1 { font-size: 72px; } }
+
+        .slide-title { font-size: 32px; font-weight: 800; margin-bottom: 20px; text-align: left; width: 100%; }
+        @media (min-width: 768px) { .slide-title { font-size: 48px; margin-bottom: 40px; } }
+
+        h3 { font-size: 28px; margin-bottom: 12px; }
+        h4 { font-size: 18px; margin-bottom: 8px; color: var(--apple-text-main); }
+
+        p, li, .subtitle { color: var(--apple-text-muted); font-size: 18px; line-height: 1.6; margin-bottom: 16px; }
+        @media (min-width: 768px) { p, li, .subtitle { font-size: 21px; } }
+
+        .subtitle { font-size: 22px; color: #515154; max-width: 900px; margin: 0 auto; }
+        @media (min-width: 768px) { .subtitle { font-size: 28px; } }
+
+        /* Elementos de UI Apple */
+        .tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; background-color: #f0f8ff; color: var(--apple-blue);
+            border-radius: 20px; font-size: 14px; font-weight: 700;
+            margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        
+        .source-citation {
+            font-size: 14px; color: #a1a1a6; margin-top: 24px;
+            display: flex; align-items: center; gap: 8px;
+            border-top: 1px solid var(--apple-border); padding-top: 16px;
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+            color: rgba(255,255,255,0.95);
+            padding: 30px 20px 15px;
+            font-size: 13px;
+            font-weight: 500;
+            z-index: 2;
+            line-height: 1.4;
+        }
+
+        .journalistic-intro {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #333336;
+            margin-bottom: 24px;
+            border-left: 3px solid var(--apple-blue);
+            padding-left: 16px;
+            background: linear-gradient(to right, rgba(0, 102, 204, 0.05), transparent);
+            border-radius: 0 8px 8px 0;
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+
+        .insight-note {
+            background-color: var(--apple-bg);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #515154;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            line-height: 1.5;
+        }
+        .insight-note i { color: var(--apple-orange); font-size: 18px; margin-top: 2px; }
+
+        /* Layouts Genéricos */
+        .two-column { display: grid; grid-template-columns: 1fr; gap: 40px; width: 100%; align-items: center; }
+        @media (min-width: 1024px) { .two-column { grid-template-columns: 1fr 1fr; gap: 80px; } }
+
+        .full-bg-image { background-position: center; background-size: cover; position: relative; color: white; }
+        .full-bg-image::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2)); z-index: 0; border-radius: inherit;}
+        .full-bg-image > * { position: relative; z-index: 1; }
+        .text-white { color: white !important; }
+
+        /* INSIGHT CARDS (Nova Seção Interativa) */
+        .dossier-intro { text-align: center; max-width: 900px; margin: 0 auto 60px; }
+        
+        .insight-card {
+            background: var(--apple-surface);
+            border: 1px solid var(--apple-border);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        .insight-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: transparent;
+        }
+
+        @media (min-width: 1024px) {
+            .insight-card { flex-direction: row; align-items: stretch; }
+            .insight-card.reverse { flex-direction: row-reverse; }
+        }
+
+        .insight-image {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+        @media (min-width: 1024px) { .insight-image { width: 40%; height: auto; min-height: 100%; } }
+        
+        .insight-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+        .insight-card:hover .insight-image img { transform: scale(1.05); }
+        
+        .rank-badge-overlay {
+            position: absolute; top: 20px; left: 20px;
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px);
+            color: white; font-weight: 800; font-size: 24px;
+            padding: 10px 20px; border-radius: 16px; z-index: 2;
+        }
+
+        .insight-content { padding: 40px; width: 100%; display: flex; flex-direction: column; justify-content: center; }
+        @media (min-width: 1024px) { .insight-content { width: 60%; padding: 60px; } }
+
+        .insight-grid {
+            display: grid; grid-template-columns: 1fr; gap: 30px; margin-top: 30px;
+        }
+        @media (min-width: 768px) { .insight-grid { grid-template-columns: 1fr 1fr; } }
+
+        .insight-item {
+            background: var(--apple-bg); padding: 24px; border-radius: 16px;
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: background 0.3s ease;
+        }
+        .insight-item:hover { background: #ffffff; box-shadow: 0 10px 20px rgba(0,0,0,0.03); }
+        
+        .insight-item i { font-size: 24px; margin-bottom: 16px; display: block; }
+        .insight-item p { font-size: 15px; line-height: 1.5; margin: 0; color: #515154; }
+
+        /* Cores Específicas dos Ícones */
+        .icon-action { color: var(--apple-blue); }
+        .icon-challenge { color: var(--apple-red); }
+        .icon-uncertainty { color: var(--apple-orange); }
+        .icon-future { color: var(--apple-green); }
+
+    </style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="slide-container full-bg-image" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=2000&q=80'); justify-content: flex-end; padding-bottom: 80px;">
+    <div style="text-align: left; max-width: 800px;">
+        <span class="tag" style="background: rgba(255,255,255,0.2); color: white; backdrop-filter: blur(10px);"><i class="fa-solid fa-bolt"></i> Reportagem Especial</span>
+        <h1 class="text-white">O Ponto de Inflexão</h1>
+        <p class="subtitle text-white" style="font-weight: 500; opacity: 0.9;">Por que 2026 marca a virada definitiva na educação superior global e as novas engenharias guiadas por IA.</p>
+    </div>
+</div>
+
+<!-- INTRODUÇÃO: DOSSIÊ GLOBAL -->
+<div class="slide-container" style="background-color: transparent; box-shadow: none; padding: 0;">
+    <div class="dossier-intro">
+        <span class="tag"><i class="fa-solid fa-globe"></i> Dossiê Interativo</span>
+        <h2 class="slide-title" style="text-align: center; margin-bottom: 20px;">Análise Profunda: As 11 Potências</h2>
+        <p>A engenharia não é mais a mesma. O modelo de ensinar tecnologia virou, em si, um problema tecnológico. Mapeamos as principais ações, gargalos, incertezas e a visão de futuro da indústria nas 10 nações que lideram os rankings globais (QS/THE 2026) e no Brasil. <strong>Explore a resposta geopolítica e acadêmica de cada país à disrupção da IA.</strong></p>
+    </div>
+</div>
+
+<!-- 1. ESTADOS UNIDOS -->
+<div class="slide-container insight-card">
+    <div class="insight-image">
+        <div class="rank-badge-overlay">#1</div>
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80" alt="Laboratório de Tecnologia e Robótica nos EUA">
+        <div class="image-caption"><i class="fa-solid fa-camera"></i> <strong>Cenário:</strong> Laboratório de prototipagem no MIT. A integração de LLMs já é realidade no design de hardware.</div>
+    </div>
+    <div class="insight-content">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
+            <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" style="width: 30px; border-radius: 4px; border: 1px solid #ddd;" alt="Flag EUA">
+            <h3 style="margin: 0;">Estados Unidos</h3>
+        </div>
+        <p class="journalistic-intro">Os Estados Unidos continuam sendo o epicentro da disrupção tecnológica global. No entanto, o modelo tradicional de ensino das 'Ivy Leagues' está sob forte pressão para se adaptar, buscando ir além do software puro e migrando para uma educação pautada em exploração e prototipagem massiva guiada por inteligência artificial.</p>
+        
+        <div class="insight-grid">
+            <div class="insight-item">
+                <i class="fa-solid fa-gears icon-action"></i>
+                <h4>Ações & Reformulações</h4>
+                <p>Implementação nativa do currículo <strong>"AI-first"</strong>. Faculdades inovadoras como Olin College estão abolindo provas tradicionais para focar 100% em design de projetos integrados com LLMs.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-triangle-exclamation icon-challenge"></i>
+                <h4>Principais Desafios</h4>
+                <p>O custo estratosférico das anuidades ($80k+/ano) cria uma barreira de acesso severa, limitando a escala de formação nacional e aumentando a desigualdade técnica.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-circle-question icon-uncertainty"></i>
+                <h4>Incertezas</h4>
+                <p>A dependência hiper-crítica de retenção de talentos internacionais. Políticas de imigração instáveis podem interromper o fluxo de engenheiros de pós-graduação que sustentam o Vale do Silício.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-rocket icon-future"></i>
+                <h4>Futuro para a Indústria</h4>
+                <p>Transição de formadores de software puro para celeiros de <strong>Deep Tech e Bioengenharia</strong>, gerando spin-offs diretos de hardware alimentados pelo maior ecossistema de capital de risco do mundo.</p>
+            </div>
+        </div>
+        
+        <div class="insight-note">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div><strong>Nota Editorial:</strong> O alerta máximo do Goldman Sachs aponta que estudantes americanos estão fugindo de Ciência da Computação clássica (-10% de matrículas) devido ao medo de automação, forçando as universidades a priorizarem engenharias com aplicação física e biológica.</div>
+        </div>
+        <div class="source-citation"><i class="fa-solid fa-book-open"></i> Fonte: Relatórios MIT Professional Education, Harvard AI Institute, Stanford AI Index Report 2026.</div>
+    </div>
+</div>
+
+<!-- 2. REINO UNIDO -->
+<div class="slide-container insight-card reverse">
+    <div class="insight-image">
+        <div class="rank-badge-overlay">#2</div>
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1000&q=80" alt="Campus Universitário de Cambridge/Londres">
+        <div class="image-caption"><i class="fa-solid fa-camera"></i> <strong>Cenário:</strong> Campus no Reino Unido. Foco na aliança entre tradição histórica e modernidade das startups corporativas.</div>
+    </div>
+    <div class="insight-content">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
+            <img src="https://upload.wikimedia.org/wikipedia/en/a/ae/Flag_of_the_United_Kingdom.svg" style="width: 30px; border-radius: 4px; border: 1px solid #ddd;" alt="Flag UK">
+            <h3 style="margin: 0;">Reino Unido</h3>
+        </div>
+        <p class="journalistic-intro">Historicamente a ponte natural entre a Europa continental e os EUA, o Reino Unido aposta em sua imensa capacidade de gerar propriedade intelectual (IP) e na expertise regulatória. As universidades atuam não apenas como escolas, mas como incubadoras robustas interligadas a gigantes de engenharia financeira e de transição energética.</p>
+        
+        <div class="insight-grid">
+            <div class="insight-item">
+                <i class="fa-solid fa-gears icon-action"></i>
+                <h4>Ações & Reformulações</h4>
+                <p>Instituições como Imperial College London e Cambridge lideram a integração de IA nas Engenharias Civil e de Energia Renováveis, acelerando hubs de inovação direta com o setor privado.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-triangle-exclamation icon-challenge"></i>
+                <h4>Principais Desafios</h4>
+                <p>A fuga de cérebros (Brain Drain) para os Estados Unidos, onde os salários de pesquisadores e engenheiros sêniores de IA chegam a ser três a quatro vezes maiores que no mercado britânico.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-circle-question icon-uncertainty"></i>
+                <h4>Incertezas</h4>
+                <p>As reestruturações contínuas de financiamento de pesquisa pós-Brexit e os entraves práticos de alinhamento com o mega-fundo europeu (Horizon Europe) geram instabilidade crônica nos laboratórios.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-rocket icon-future"></i>
+                <h4>Futuro para a Indústria</h4>
+                <p>Ser o polo europeu de IA aplicada à <strong>Energia Verde e Engenharia Financeira</strong>, liderando a regulação global e o desenvolvimento de IA ética, explicável e auditável para mercados complexos.</p>
+            </div>
+        </div>
+        
+        <div class="insight-note">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div><strong>Nota Editorial:</strong> O Reino Unido adota a posição de "árbitro ético" global da IA. Suas engenharias buscam liderar não na construção do maior LLM, mas nas ferramentas de segurança, explicabilidade e transição sustentável (Green Tech).</div>
+        </div>
+        <div class="source-citation"><i class="fa-solid fa-book-open"></i> Fonte: Relatórios do Imperial College London, WEF Future of Jobs 2025.</div>
+    </div>
+</div>
+
+<!-- 3. CHINA -->
+<div class="slide-container insight-card">
+    <div class="insight-image">
+        <div class="rank-badge-overlay">#3</div>
+        <img src="https://images.unsplash.com/photo-1546436836-07a91091f160?auto=format&fit=crop&w=1000&q=80" alt="Arquitetura futurista e infraestrutura tech na China">
+        <div class="image-caption"><i class="fa-solid fa-camera"></i> <strong>Cenário:</strong> Infraestrutura urbana hiperconectada. O currículo chinês reflete puramente o Plano Quinquenal do Estado.</div>
+    </div>
+    <div class="insight-content">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_the_People%27s_Republic_of_China.svg" style="width: 30px; border-radius: 4px; border: 1px solid #ddd;" alt="Flag China">
+            <h3 style="margin: 0;">China</h3>
+        </div>
+        <p class="journalistic-intro">Nenhum outro país promoveu uma intervenção tão profunda, centralizada e cirúrgica em sua grade curricular acadêmica. A China está ativamente eliminando cursos considerados não-estratégicos pelo Estado-Partido, focando a força total de suas universidades na garantia da soberania nacional em hardware pesado e autonomia algorítmica.</p>
+        
+        <div class="insight-grid">
+            <div class="insight-item">
+                <i class="fa-solid fa-gears icon-action"></i>
+                <h4>Ações & Reformulações</h4>
+                <p>Corte cirúrgico ditado pelo Estado: <strong>eliminação de 12.200 cursos saturados</strong> (artes/humanas) e introdução de 10.200 novos focados em inteligência incorporada e IA, integrados ao novo Gaokao.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-triangle-exclamation icon-challenge"></i>
+                <h4>Principais Desafios</h4>
+                <p>O paradoxo do desemprego jovem persistente (acima de 16%) convivendo com uma linha de montagem educacional massiva de 12,7 milhões de novos formandos anuais que não encontram vagas equivalentes.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-circle-question icon-uncertainty"></i>
+                <h4>Incertezas</h4>
+                <p>O foco extremo em expertise técnica em detrimento de habilidades sociocognitivas levanta dúvidas sobre a capacidade real do país em gerar inovação disruptiva (do 0 ao 1) em vez de apenas hiper-otimização (do 1 ao N).</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-rocket icon-future"></i>
+                <h4>Futuro para a Indústria</h4>
+                <p>Hegemonia incontestável na <strong>Robótica Aplicada, Redes (6G) e Eletrônica de Baterias (EVs)</strong>. A educação atua estritamente como correia de transmissão para a estratégia militar e comercial do Estado chinês.</p>
+            </div>
+        </div>
+
+        <div class="insight-note">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div><strong>Nota Editorial:</strong> A estratégia chinesa assume um risco civilizador claro: ao varrer humanidades para fortalecer exatas militarmente focadas, o país aposta que a força bruta da engenharia massificada superará as carências em inovação lateral.</div>
+        </div>
+        <div class="source-citation"><i class="fa-solid fa-book-open"></i> Fonte: Ministério da Educação da China, Global Times, Relatórios Sixth Tone 2026.</div>
+    </div>
+</div>
+
+<!-- 4. SUÍÇA -->
+<div class="slide-container insight-card reverse">
+    <div class="insight-image">
+        <div class="rank-badge-overlay">#4</div>
+        <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1000&q=80" alt="Laboratório de engenharia de precisão na Suíça">
+        <div class="image-caption"><i class="fa-solid fa-camera"></i> <strong>Cenário:</strong> Laboratório limpo na Suíça. Integração inigualável entre ETH Zurich e a indústria relojoeira/farmacêutica.</div>
+    </div>
+    <div class="insight-content">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/Flag_of_Switzerland.svg" style="width: 30px; border-radius: 4px; border: 1px solid #ddd;" alt="Flag Suiça">
+            <h3 style="margin: 0;">Suíça</h3>
+        </div>
+        <p class="journalistic-intro">A Suíça prova, ano após ano, que tamanho demográfico não é destino. O país compensa sua pequena população construindo o ecossistema mais eficiente e luxuoso do mundo na integração entre academia de elite mundial e a demanda hiperespecífica de suas gigantes corporativas (indústria farmacêutica e microtecnologia de alto valor agregado).</p>
+        
+        <div class="insight-grid">
+            <div class="insight-item">
+                <i class="fa-solid fa-gears icon-action"></i>
+                <h4>Ações & Reformulações</h4>
+                <p>Integração corporativa incrivelmente refinada entre gigantes globais e polos acadêmicos como a ETH Zurich e EPFL, co-desenhando currículos sob demanda corporativa em ciclos ágeis.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-triangle-exclamation icon-challenge"></i>
+                <h4>Principais Desafios</h4>
+                <p>Um pool de talentos nativos muito reduzido, o que exige e condena o país a importar a vasta maioria de seus engenheiros e pesquisadores de alto nível para suprir a densidade da base industrial de inovação.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-circle-question icon-uncertainty"></i>
+                <h4>Incertezas</h4>
+                <p>O modelo altamente custoso, de nicho premium, pode enfrentar severas dificuldades de escala quando ameaçado por concorrentes asiáticos que estão massificando tecnologias de precisão guiadas por IA genérica.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-rocket icon-future"></i>
+                <h4>Futuro para a Indústria</h4>
+                <p>Posicionar-se como o polo mundial incontestável de <strong>Microtecnologia, Automação Biotecnológica e Computação Quântica</strong>, priorizando valor agregado extremo (premium) em detrimento de volume industrial.</p>
+            </div>
+        </div>
+
+        <div class="insight-note">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div><strong>Nota Editorial:</strong> A resiliência suíça baseia-se em operar em áreas onde os "erros de alucinação" da Inteligência Artificial Genérica são inaceitáveis (como biociência e microfísica). A educação lá forma engenheiros para supervisionar as IAs de risco crítico.</div>
+        </div>
+        <div class="source-citation"><i class="fa-solid fa-book-open"></i> Fonte: ETH Zurich Reports, QS World University Rankings 2026.</div>
+    </div>
+</div>
+
+<!-- 5. ALEMANHA -->
+<div class="slide-container insight-card">
+    <div class="insight-image">
+        <div class="rank-badge-overlay">#5</div>
+        <img src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1000&q=80" alt="Indústria 4.0 fábrica na Alemanha">
+        <div class="image-caption"><i class="fa-solid fa-camera"></i> <strong>Cenário:</strong> Chão de fábrica (Indústria 4.0). A escassez demográfica acelera a dependência da automação autônoma.</div>
+    </div>
+    <div class="insight-content">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
+            <img src="https://upload.wikimedia.org/wikipedia/en/b/ba/Flag_of_Germany.svg" style="width: 30px; border-radius: 4px; border: 1px solid #ddd;" alt="Flag Alemanha">
+            <h3 style="margin: 0;">Alemanha</h3>
+        </div>
+        <p class="journalistic-intro">A nação que cunhou o termo "Indústria 4.0" vive hoje um paradoxo dramático: suas fábricas precisam urgentemente de engenheiros modernos para a transição energética e automação, mas os jovens alemães estão se afastando vertiginosamente das matrículas acadêmicas de STEM em favor de outras carreiras.</p>
+        
+        <div class="insight-grid">
+            <div class="insight-item">
+                <i class="fa-solid fa-gears icon-action"></i>
+                <h4>Ações & Reformulações</h4>
+                <p>Revitalização emergencial do lendário <strong>Sistema Ausbildung (Ensino Dual)</strong>: pagar os alunos desde o 1º dia para aprender aplicando IA industrial diretamente em processos de automação no chão de fábrica real.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-triangle-exclamation icon-challenge"></i>
+                <h4>Principais Desafios</h4>
+                <p>Queda brutal documentada de 10,5% nas matrículas universitárias de engenharia e um déficit alarmante e imediato de <strong>159.100 vagas abertas</strong> apenas nas áreas essenciais de informática, eletrônica e mecânica.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-circle-question icon-uncertainty"></i>
+                <h4>Incertezas</h4>
+                <p>A lentidão letárgica da digitalização corporativa no <em>Mittelstand</em> (as milhares de pequenas e médias indústrias alemãs) gera um descompasso paralisante entre a tecnologia de ponta ensinada e a realidade fabril analógica.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-rocket icon-future"></i>
+                <h4>Futuro para a Indústria</h4>
+                <p>Migração forçada, não por inovação, mas por desespero demográfico, para a "Indústria 4.0 sem humanos". O foco educacional reside em <strong>Tecnologia Climática (Green Tech) e Automação Industrial Profunda</strong>.</p>
+            </div>
+        </div>
+
+        <div class="insight-note">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div><strong>Nota Editorial:</strong> O ensino superior alemão entendeu que não pode mais esperar o aluno passar quatro anos na sala de aula. A integração Universidade-Fábrica via sistema dual não é mais complemento, é a principal tábua de salvação contra o apagão de mão de obra.</div>
+        </div>
+        <div class="source-citation"><i class="fa-solid fa-book-open"></i> Fonte: VDI (Associação de Engenheiros Alemães), Institut der deutschen Wirtschaft, VDE.</div>
+    </div>
+</div>
+
+<!-- 6. COREIA DO SUL -->
+<div class="slide-container insight-card reverse">
+    <div class="insight-image">
+        <div class="rank-badge-overlay">#6</div>
+        <img src="https://images.unsplash.com/photo-1580137189272-c9379f8864fd?auto=format&fit=crop&w=1000&q=80" alt="Skyline tecnológico de Seul, Coreia do Sul">
+        <div class="image-caption"><i class="fa-solid fa-camera"></i> <strong>Cenário:</strong> Centro superconectado de Seul. A educação tecnológica é tratada como questão de segurança nacional.</div>
+    </div>
+    <div class="insight-content">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_South_Korea.svg" style="width: 30px; border-radius: 4px; border: 1px solid #ddd;" alt="Flag Coreia do Sul">
+            <h3 style="margin: 0;">Coreia do Sul</h3>
+        </div>
+        <p class="journalistic-intro">O milagre econômico sul-coreano bateu no teto de sua crise populacional. O país enxerga a liderança em tecnologia não apenas como vantagem comercial, mas como estrita questão de sobrevivência nacional e de defesa, forçando o Estado a desenhar a mais rígida linha de fomento à engenharia de base.</p>
+        
+        <div class="insight-grid">
+            <div class="insight-item">
+                <i class="fa-solid fa-gears icon-action"></i>
+                <h4>Ações & Reformulações</h4>
+                <p>Elevação do status da Ciência e TIC a nível de vice-primeiro-ministro. Aposta brutal nas <strong>Meister High Schools</strong> para antecipar a formação técnica ultra-focada em IA de elite desde os anos iniciais do ensino médio.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-triangle-exclamation icon-challenge"></i>
+                <h4>Principais Desafios</h4>
+                <p>O estresse acadêmico asfixiante do país, somado a um déficit assombroso projetado de <strong>580.000 profissionais de alta tecnologia até 2029</strong>, que ameaça o domínio global em infraestrutura cloud e microchips.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-circle-question icon-uncertainty"></i>
+                <h4>Incertezas</h4>
+                <p>O colapso demográfico absoluto (detentora da menor taxa de natalidade do mundo). O questionamento central é: construir novas universidades fabulosas não resolve o problema de quem irá sentar-se nas cadeiras operacionais em 2040.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-rocket icon-future"></i>
+                <h4>Futuro para a Indústria</h4>
+                <p>Educação cirurgicamente focada em sustentar, custe o que custar, a hegemonia global em <strong>Semicondutores Avançados, Telecomunicações (6G) e Hardware de IA</strong>, delegando todo o trabalho operacional às máquinas.</p>
+            </div>
+        </div>
+
+        <div class="insight-note">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div><strong>Nota Editorial:</strong> A expansão dos Centros de Apoio à Educação em IA em todas as províncias sul-coreanas mostra uma tentativa governamental desesperada de garantir que cada estudante restante na pirâmide demográfica se torne um engenheiro/gestor de alta performance.</div>
+        </div>
+        <div class="source-citation"><i class="fa-solid fa-book-open"></i> Fonte: Ministério da Ciência e TIC (Coreia do Sul), ITIF 2026.</div>
+    </div>
+</div>
+
+<!-- 7. SINGAPURA -->
+<div class="slide-container insight-card">
+    <div class="insight-image">
+        <div class="rank-badge-overlay">#7</div>
+        <img src="https://images.unsplash.com/photo-1534270804882-6b5048b1c1fc?auto=format&fit=crop&w=1000&q=80" alt="Arquitetura de cidade inteligente em Singapura">
+        <div class="image-caption"><i class="fa-solid fa-camera"></i> <strong>Cenário:</strong> Cidade-estado inteligente de Singapura. O laboratório mundial definitivo do 'upskilling' governamental.</div>
+    </div>
+    <div class="insight-content">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Flag_of_Singapore.svg" style="width: 30px; border-radius: 4px; border: 1px solid #ddd;" alt="Flag Singapura">
+            <h3 style="margin: 0;">Singapura</h3>
+        </div>
+        <p class="journalistic-intro">Com zero abundância de recursos naturais e uma extensão territorial minúscula, a governança tecnocrática de Singapura trata o cérebro de seus cidadãos como seu único e grande "petróleo". O país abraçou a verdade inconveniente: ensinar IA apenas aos jovens de 18 anos não é mais suficiente para sobreviver à disrupção tecnológica.</p>
+        
+        <div class="insight-grid">
+            <div class="insight-item">
+                <i class="fa-solid fa-gears icon-action"></i>
+                <h4>Ações & Reformulações</h4>
+                <p>O monumental programa estatal <strong>SkillsFuture</strong> subsidia diretamente até 70% dos custos para a requalificação intensiva de profissionais adultos, transformando as universidades (como NTU/NUS) em centros de serviço contínuo.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-triangle-exclamation icon-challenge"></i>
+                <h4>Principais Desafios</h4>
+                <p>A dependência total de 100% do capital humano. O desafio existencial é requalificar rapidamente e triplicar a base de talentos nativos de IA (meta imediata de 15.000 profissionais) para não perder as sedes globais das Big Techs.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-circle-question icon-uncertainty"></i>
+                <h4>Incertezas</h4>
+                <p>Uma vulnerabilidade inescapável a flutuações macroeconômicas externas. Qualquer onda global severa de cortes de empregos em tecnologia dita pelo Vale do Silício reverbera agressivamente no esvaziamento dos hubs de inovação locais.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-rocket icon-future"></i>
+                <h4>Futuro para a Indústria</h4>
+                <p>O paradigma de graduação final é morto. O profissional de Engenharia, de <strong>Cibersegurança e Design de Smart Cities</strong> em Singapura tem o compromisso legal/financeiro de retornar aos bancos acadêmicos a cada 3 a 5 anos.</p>
+            </div>
+        </div>
+
+        <div class="insight-note">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div><strong>Nota Editorial:</strong> Singapura entendeu a métrica crítica: as habilidades aprendidas em tecnologia hoje têm uma meia-vida de apenas 2 anos e meio. Apenas um modelo agressivo de "lifelong learning" bancado pelo Estado evita a obsolescência nacional.</div>
+        </div>
+        <div class="source-citation"><i class="fa-solid fa-book-open"></i> Fonte: NTU Singapore, SkillsFuture Singapore Agency, Straits Times Education 2026.</div>
+    </div>
+</div>
+
+<!-- 8. JAPÃO -->
+<div class="slide-container insight-card reverse">
+    <div class="insight-image">
+        <div class="rank-badge-overlay">#8</div>
+        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=80" alt="Pesquisa em robótica e eletrônica avançada no Japão">
+        <div class="image-caption"><i class="fa-solid fa-camera"></i> <strong>Cenário:</strong> Braços robóticos no Japão. A IA ganha corpo físico (Hardware) para assistir fisicamente uma população envelhecida.</div>
+    </div>
+    <div class="insight-content">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
+            <img src="https://upload.wikimedia.org/wikipedia/en/9/9e/Flag_of_Japan.svg" style="width: 30px; border-radius: 4px; border: 1px solid #ddd;" alt="Flag Japão">
+            <h3 style="margin: 0;">Japão</h3>
+        </div>
+        <p class="journalistic-intro">Enquanto o eixo americano investe trilhões em inteligências artificiais capazes de gerar textos e vídeos, a urgência japonesa dita regras diferentes: a IA precisa ter corpo físico. A filosofia de Tóquio alia a expertise mundial inigualável em automação fabril com a necessidade desesperada de cuidar fisicamente de uma sociedade superenvelhecida.</p>
+        
+        <div class="insight-grid">
+            <div class="insight-item">
+                <i class="fa-solid fa-gears icon-action"></i>
+                <h4>Ações & Reformulações</h4>
+                <p>Estratégia forte do MEXT promovendo currículos de <strong>Dupla Titulação ("IA + X")</strong>, unindo a engenharia pesada com o indispensável componente ético normativo da "Sociedade 5.0" centrada exclusivamente no ser humano.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-triangle-exclamation icon-challenge"></i>
+                <h4>Principais Desafios</h4>
+                <p>A necessidade física de automação imediata para sustentar a infraestrutura básica urbana e de saúde, enfrentando o problema crônico da ausência absoluta de juventude estudantil para desenvolver, pilotar e testar tais sistemas robóticos em larga escala.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-circle-question icon-uncertainty"></i>
+                <h4>Incertezas</h4>
+                <p>A famosa, e por vezes tóxica, rigidez e cultura de senioridade extrema (gerontocracia corporativa) nas grandes empresas japonesas frequentemente afasta jovens talentos, travando a adoção de métodos ágeis de desenvolvimento de software moderno.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-rocket icon-future"></i>
+                <h4>Futuro para a Indústria</h4>
+                <p>Dominância técnica inconteste em <strong>Robótica de Cuidado/Assistência (CareBots), Automação de Infraestrutura Civil e Ciência dos Materiais Híbridos</strong>. A máquina não substitui o cérebro jovem, mas os braços envelhecidos.</p>
+            </div>
+        </div>
+
+        <div class="insight-note">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div><strong>Nota Editorial:</strong> O contraponto ético japonês perante as nações asiáticas concorrentes é evidente. Enquanto a China otimiza IA para força estatal/militar, a engenharia japonesa define sua revolução acadêmica pela subserviência total da máquina ao conforto existencial do ser humano.</div>
+        </div>
+        <div class="source-citation"><i class="fa-solid fa-book-open"></i> Fonte: Estratégia de IA MEXT Japan, Fórum Econômico Mundial.</div>
+    </div>
+</div>
+
+<!-- 9. ÍNDIA -->
+<div class="slide-container insight-card">
+    <div class="insight-image">
+        <div class="rank-badge-overlay">#9</div>
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=80" alt="Profissionais de tecnologia em laboratório de inovação">
+        <div class="image-caption"><i class="fa-solid fa-camera"></i> <strong>Cenário:</strong> Equipes em polos de inovação. O maior celeiro potencial de desenvolvedores e anotadores de dados do planeta.</div>
+    </div>
+    <div class="insight-content">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
+            <img src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg" style="width: 30px; border-radius: 4px; border: 1px solid #ddd;" alt="Flag India">
+            <h3 style="margin: 0;">Índia</h3>
+        </div>
+        <p class="journalistic-intro">A Índia abriga a dinâmica de escala mais impressionante e brutal do mundo. O plano governamental não se limita apenas a manter a posição de grande exportador de código global, mas ascender ativamente na cadeia de valor para se consolidar como a sala de máquinas principal da Inteligência Artificial mundial.</p>
+        
+        <div class="insight-grid">
+            <div class="insight-item">
+                <i class="fa-solid fa-gears icon-action"></i>
+                <h4>Ações & Reformulações</h4>
+                <p>O Governo insere oficialmente currículo de IA nas escolas para crianças a partir dos <strong>8 anos de idade</strong>. Na ponta superior, os prestigiados IITs quebram o modelo de 4 anos e garantem disciplinas 100% eletivas após o 5º semestre letivo.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-triangle-exclamation icon-challenge"></i>
+                <h4>Principais Desafios</h4>
+                <p>A demanda devora cruelmente a oferta qualificada: existem hoje mais de <strong>45.000 vagas explícitas e abertas em IA sênior, enquanto apenas 8.000 recém-formados aptos</strong> chegam anualmente ao mercado com conhecimentos reais no nível exigido.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-circle-question icon-uncertainty"></i>
+                <h4>Incertezas</h4>
+                <p>A exclusão pela infraestrutura profunda. Fora das formidáveis "bolhas de elite" dos IITs, a esmagadora maioria das milhares de universidades regionais carece cruelmente de conectividade e poder de nuvem para treinar modernos e pesados LLMs nativos.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-rocket icon-future"></i>
+                <h4>Futuro para a Indústria</h4>
+                <p>Posicionar-se definitivamente como a espinha dorsal invisível do ocidente, fornecendo o exército global de milhões de <strong>engenheiros de dados em nuvem, arquitetos de infraestrutura e rotuladores de segurança algorítmica</strong> (RLHF).</p>
+            </div>
+        </div>
+
+        <div class="insight-note">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div><strong>Nota Editorial:</strong> A aposta de educar uma geração inteira de 1.4 bilhão de pessoas sobre algoritmos desde o ensino primário é, historicamente, a mais audaciosa manobra do Sul Global para monopolizar a força de trabalho cognitiva deste século.</div>
+        </div>
+        <div class="source-citation"><i class="fa-solid fa-book-open"></i> Fonte: NASSCOM Strategic Review 2026, Press Information Bureau (PIB).</div>
+    </div>
+</div>
+
+<!-- 10. AUSTRÁLIA -->
+<div class="slide-container insight-card reverse">
+    <div class="insight-image">
+        <div class="rank-badge-overlay">#10</div>
+        <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=1000&q=80" alt="Universidade na Austrália com foco em pesquisa de sustentabilidade e mineração">
+        <div class="image-caption"><i class="fa-solid fa-camera"></i> <strong>Cenário:</strong> Campus focado em engenharia extrativista. A fusão entre o poder brutal dos recursos naturais e a sofisticação da automação.</div>
+    </div>
+    <div class="insight-content">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
+            <img src="https://upload.wikimedia.org/wikipedia/en/b/b9/Flag_of_Australia.svg" style="width: 30px; border-radius: 4px; border: 1px solid #ddd;" alt="Flag Australia">
+            <h3 style="margin: 0;">Austrália</h3>
+        </div>
+        <p class="journalistic-intro">Sempre isolada e cercada por vastidões agressivas, a Austrália transformou sua inevitável dependência crônica de commodities e recursos geográficos num trunfo de altíssima tecnologia, combinando as mais brutais forças de extração planetária com as mais silenciosas redes neurais de monitoramento autônomo e de transição ambiental sustentável.</p>
+        
+        <div class="insight-grid">
+            <div class="insight-item">
+                <i class="fa-solid fa-gears icon-action"></i>
+                <h4>Ações & Reformulações</h4>
+                <p>As Universidades desenham parcerias milionárias conjuntas com as megacorporações mineradoras oferecendo microcredenciais imersivas e altamente perigosas em <strong>Robótica de Extração Autônoma</strong>, atreladas a agressivos fast-tracks de vistos de imigração tecnológica.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-triangle-exclamation icon-challenge"></i>
+                <h4>Principais Desafios</h4>
+                <p>O gravíssimo risco do financiamento estrutural. Há uma profunda subordinação sistêmica de seu orçamento e produção de pesquisas essenciais de base ao ingresso e permanência vital de anuidades pagas pelos volumosos estudantes de intercâmbio (principalmente asiáticos).</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-circle-question icon-uncertainty"></i>
+                <h4>Incertezas</h4>
+                <p>O isolamento na base real e perigosa da moderna cadeia global de suprimentos vitais em silício/semicondutores avança na mesma via em que as iminentes tensões bélicas ou comerciais com a China e eixo Indo-Pacífico geram temor ao estrangular as passagens fluviais de acadêmicos.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-rocket icon-future"></i>
+                <h4>Futuro para a Indústria</h4>
+                <p>O isolamento em absoluto domínio comercial global e liderança indiscutível acadêmica na manipulação perigosa sem presença do homem aplicando <strong>Inteligências (MiningTech) autônomas às extremas cadeias da mineração fina, descarbonização civil e das Energias Solares</strong>.</p>
+            </div>
+        </div>
+
+        <div class="insight-note">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div><strong>Nota Editorial:</strong> A engenharia de campo australiana exemplifica que "inteligência" nas exatas não reside somente dentro das matrizes financeiras dos modernos escritórios e das simulações computacionais, mas na gestão pesada sob condições físicas altamente extremas no interior isolado dos territórios.</div>
+        </div>
+        <div class="source-citation"><i class="fa-solid fa-book-open"></i> Fonte: Universities Australia, QS World Rankings 2026.</div>
+    </div>
+</div>
+
+<!-- 11. BRASIL (O CENÁRIO DE CONTRASTE) -->
+<div class="slide-container insight-card" style="border: 2px solid var(--apple-blue);">
+    <div class="insight-image">
+        <div class="rank-badge-overlay" style="background: var(--apple-blue);">O Cenário</div>
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80" alt="Engenharia moderna no Brasil, cibersegurança e infraestrutura civil">
+        <div class="image-caption"><i class="fa-solid fa-camera"></i> <strong>Cenário:</strong> Infraestrutura conectada no Brasil. A premente urgência em modernizar fundações versus as limitações estruturais da escolaridade nacional básica.</div>
+    </div>
+    <div class="insight-content">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px;">
+            <img src="https://upload.wikimedia.org/wikipedia/en/0/05/Flag_of_Brazil.svg" style="width: 30px; border-radius: 4px; border: 1px solid #ddd;" alt="Flag Brasil">
+            <h3 style="margin: 0; color: var(--apple-blue);">Brasil</h3>
+        </div>
+        <p class="journalistic-intro">O cenário brasileiro encerra nosso dossiê representando o complexo e paradoxal momento global na adoção e consolidação técnica das tecnologias de ponta em engenharia nas nações latino-americanas, apresentando um território nacional possuidor de vastíssimas riquezas essenciais que é fortemente penalizado pelo esvaziamento das universidades nas cadeiras vitais de física superior e exatas algorítmicas, limitando sua expansão de produtividade no agronegócio e na reestruturação infraestrutural do clima.</p>
+        
+        <div class="insight-grid">
+            <div class="insight-item">
+                <i class="fa-solid fa-gears icon-action"></i>
+                <h4>Ações & Reformulações</h4>
+                <p>Na contramão analógica, a migração vertiginosa à totalidade massiva, alcançando a impressionante fatia de <strong>(EaD a 50,7%)</strong> das graduações em engenharia. Grupos paralelos do poder privado fomentam certificações diretas expressas com intuito único de pular a graduação padrão.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-triangle-exclamation icon-challenge"></i>
+                <h4>Principais Desafios</h4>
+                <p>Embasado na documentação oficial da indústria, suporta passivamente um assombroso e estagnante buraco e crônico abismo imediato da escassez contábil de alarmantes <strong>75 mil cérebros não formados em tempo real na engenharias civis e sistêmicas</strong> convivendo internamente com altíssima taxa recorde de insustentáveis alarmantes números na <strong>evasão e abandono formal nos cursos em patamar a 65,2% antes que toquem no selo oficial do seu tão suado título.</strong></p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-circle-question icon-uncertainty"></i>
+                <h4>Incertezas</h4>
+                <p>O estrangulamento da educação primária na base analítica em matemática elementar e algébrica impossibilita a massificação acadêmica nas propostas de inserção vertical em cadeiras como arquitetura massiva (LLM), travando a expansão da "inovação real (da raiz)", ancorando perigosamente os quadros universitários de ponta em simples quadros repetitivos de pacotes digitais já gerados nos centros do mundo ocidental do norte sem criar os nossos próprios domínios.</p>
+            </div>
+            <div class="insight-item">
+                <i class="fa-solid fa-rocket icon-future"></i>
+                <h4>Futuro para a Indústria</h4>
+                <p>Na sua fortíssima e inegável vocação real inata de exportação vital da força alimentar, reside no fortíssimo alicerce estrutural focando e apontando seus profissionais ao resgate urgente com aplicação na <strong>Segurança Cibernética Industrial, Engenharias Massivas de Sustentabilidade na Transição Elétrica de Biocombustíveis (AgriTechs do Agronegócio de Precisão) e do saneamento, construção inteligente na engenharia de combate ambiental e de reconstrução infraestrutural e climática pesada nas metrópoles.</strong></p>
+            </div>
+        </div>
+
+        <div class="insight-note">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div><strong>Nota Editorial:</strong> O abismo e hiato na nação evidencia com clareza alarmante o choque brutal real no sistema, mostrando incontestavelmente na luz meridiana o quão impreterível uma modernização na política central unindo as forças e braços educacionais e o pesado complexo parque industrial nas diretrizes curriculares precisa atuar visando não frear seu progresso na geopolítica tecnológica emergente.</div>
+        </div>
+        <div class="source-citation"><i class="fa-solid fa-flag"></i> Fontes: Instituto Censo INEP Superior (Ministério da Educação - MEC - Dados Anuais), Documentos Formais Analíticos CNI na Demanda Nacional, Cursos Mapas (Instituto Semesp Setorial Educacional), Observatórios Guia Robert Half.</div>
+    </div>
+</div>
+
+<!-- AVALIAÇÃO GERAL -->
+<div class="slide-container" style="background: var(--apple-surface); padding: 80px 24px; text-align: left; margin-top: 40px; display: block; border: 1px solid var(--apple-border);">
+    <div style="max-width: 1000px; margin: 0 auto;">
+        <span class="tag" style="background: var(--apple-blue); color: white;"><i class="fa-solid fa-chart-line"></i> Avaliação Geral</span>
+        <h2 style="font-size: 42px; margin-bottom: 24px;">Síntese do Cenário Global em 2026</h2>
+        <p class="subtitle" style="text-align: left; margin-left: 0; max-width: 100%;">A intersecção entre a crise demográfica, a adoção de IA generativa e a desatualização da academia formal consolidou 2026 como o ponto de não-retorno. Abaixo, os insights transversais e as incertezas críticas que ditam as regras do futuro da indústria.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 40px;">
+            <div style="background: var(--apple-bg); padding: 40px; border-radius: 24px;">
+                <h3 style="color: var(--apple-blue); display: flex; align-items: center; gap: 12px; margin-bottom: 24px;"><i class="fa-solid fa-lightbulb"></i> Análises e Insights</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li style="margin-bottom: 24px; padding-left: 36px; position: relative;">
+                        <i class="fa-solid fa-check" style="position: absolute; left: 0; top: 4px; color: var(--apple-green); font-size: 20px;"></i>
+                        <strong>A Morte do Diploma de 4 Anos:</strong> Nenhuma potência global confia mais no ciclo tradicional de graduação estanque. O modelo acadêmico universal já migrou para ecossistemas de <em>upskilling</em> contínuo e microcredenciais financiadas (pelo Estado ou pelas grandes corporações).
+                    </li>
+                    <li style="margin-bottom: 24px; padding-left: 36px; position: relative;">
+                        <i class="fa-solid fa-check" style="position: absolute; left: 0; top: 4px; color: var(--apple-green); font-size: 20px;"></i>
+                        <strong>Currículo AI-First:</strong> A IA deixou de ser uma disciplina optativa e tornou-se a "eletricidade transversal" da engenharia, um requisito tão elementar quanto a matemática. O aprendizado em laboratórios agora é integralmente guiado por co-pilotos algorítmicos.
+                    </li>
+                    <li style="margin-bottom: 0; padding-left: 36px; position: relative;">
+                        <i class="fa-solid fa-check" style="position: absolute; left: 0; top: 4px; color: var(--apple-green); font-size: 20px;"></i>
+                        <strong>Fuga do Software, Busca pelo Físico:</strong> Relatórios de Wall Street (Goldman Sachs) e Stanford provam que estudantes estão evadindo da programação básica (altamente automatizável) em direção à <em>Deep Tech</em>, <em>Bioengenharia</em> e <em>Hardware</em>.
+                    </li>
+                </ul>
+            </div>
+
+            <div style="background: #fff5f5; padding: 40px; border-radius: 24px; border: 1px solid #ffe5e5;">
+                <h3 style="color: var(--apple-red); display: flex; align-items: center; gap: 12px; margin-bottom: 24px;"><i class="fa-solid fa-triangle-exclamation"></i> Incertezas Críticas</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li style="margin-bottom: 24px; padding-left: 36px; position: relative;">
+                        <i class="fa-solid fa-circle-exclamation" style="position: absolute; left: 0; top: 4px; color: var(--apple-red); font-size: 20px;"></i>
+                        <strong>O Penhasco Demográfico (Enrollment Cliff):</strong> Quem vai operar a tecnologia de amanhã? Estados Unidos, Japão, Coreia do Sul e Alemanha sofrem com o esvaziamento das salas de aula e colapso das taxas de natalidade, ameaçando a própria infraestrutura.
+                    </li>
+                    <li style="margin-bottom: 24px; padding-left: 36px; position: relative;">
+                        <i class="fa-solid fa-circle-exclamation" style="position: absolute; left: 0; top: 4px; color: var(--apple-red); font-size: 20px;"></i>
+                        <strong>O Paradoxo de Escala da Ásia:</strong> O alto volume populacional não garante adequação ao mercado de ponta. A China enfrenta grave desemprego jovem apesar da automação forçada, enquanto a Índia carece de infraestrutura de nuvem fora das "bolhas de elite" dos IITs para treinar sua mão de obra.
+                    </li>
+                    <li style="margin-bottom: 0; padding-left: 36px; position: relative;">
+                        <i class="fa-solid fa-circle-exclamation" style="position: absolute; left: 0; top: 4px; color: var(--apple-red); font-size: 20px;"></i>
+                        <strong>O Abismo Geopolítico do Sul Global:</strong> Enquanto o Norte (Singapura, Reino Unido, Suíça) subsidia pesadamente o "Learning-to-Earning", países em desenvolvimento como o Brasil correm o severo risco de apenas importar a "caixa preta" dos algoritmos, ampliando a dependência tecnológica.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="insight-note" style="margin-top: 40px; background: var(--apple-bg); font-size: 16px; border-left: 4px solid var(--apple-indigo);">
+            <i class="fa-solid fa-globe" style="color: var(--apple-indigo);"></i>
+            <div><strong>Conclusão Editorial Definitiva:</strong> Em 2026, a engenharia global redescobriu sua raiz histórica. Profissionais de exatas não são apenas geradores passivos de código — função que a máquina já domina —, mas orquestradores de sistemas físicos de altíssima complexidade. A hegemonia mercadológica pertencerá às nações e aos engenheiros que souberem aplicar a força bruta da Inteligência Artificial em soluções tangíveis para problemas do mundo real: transição climática, segurança alimentar, energia limpa e reindustrialização pesada.</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
